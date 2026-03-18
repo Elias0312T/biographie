@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elias | IT & Minecraft Fan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #00ff88;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; text-align: center; }
+        h1 {
+            font-size: 4rem; font-weight: 900; margin-bottom: 20px;
+            background: linear-gradient(45deg, #00ff88, #00bfff, #ff00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow { from { text-shadow: 0 0 20px #00ff88; } to { text-shadow: 0 0 30px #00ff88, 0 0 40px #00bfff; } }
+        .bio { font-size: 1.5rem; margin-bottom: 40px; opacity: 0; animation: fadeInUp 1s ease forwards 0.5s; }
+        .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 40px; }
+        .link {
+            padding: 15px 30px; background: rgba(0, 255, 136, 0.1); border: 2px solid #00ff88; border-radius: 50px;
+            text-decoration: none; color: #00ff88; font-weight: 700; font-size: 1.2rem; transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .link:hover { background: rgba(0, 255, 136, 0.2); transform: scale(1.05); box-shadow: 0 0 20px #00ff88; }
+        .link::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .link:hover::before { left: 100%; }
+        .minecraft { color: #55ff00; text-shadow: 0 0 10px #55ff00; }
+        .it { color: #00bfff; text-shadow: 0 0 10px #00bfff; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .particle { position: absolute; width: 4px; height: 4px; background: #00ff88; border-radius: 50%; animation: float 6s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+        @media (max-width: 600px) { h1 { font-size: 2.5rem; } .bio { font-size: 1.2rem; } }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <h1>Elias</h1>
+        <p class="bio">15 Jahre | <span class="it">IT-Enthusiast</span> | <span class="minecraft">Minecraft-Pro</span></p>
+        <div class="links">
+            <a href="https://discord.com/users/elias0312t" class="link" target="_blank">💬 Discord: elias0312t</a>
+            <a href="https://minecraft.net/profile/Elias0312T" class="link" target="_blank">⛏️ Minecraft: Elias0312T</a>
+            <a href="https://github.com/elias0312t" class="link" target="_blank">🔧 GitHub</a>
+        </div>
+        <p style="margin-top: 50px; font-size: 0.9rem; opacity: 0.7;">Hosted on GitHub Pages | Made with ❤️ für IT & Gaming</p>
+    </div>
+    <script>
+        // Coole Partikel-Animation (Minecraft-Style Pixel)
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('particles').appendChild(particle);
+            setTimeout(() => particle.remove(), 8000);
+        }
+        setInterval(createParticle, 300);
+        // Fade-In für Links
+        document.querySelectorAll('.link').forEach((el, i) => {
+            el.style.animation = `fadeInUp 1s ease forwards ${0.5 + i * 0.2}s`;
+            el.style.opacity = '0';
+        });
+    </script>
+</body>
+</html>
